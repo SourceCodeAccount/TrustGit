@@ -1,0 +1,33 @@
+# trust git chain
+
+关键参数。
+    仓库的安全存储Index: $RepID-founders, $RepID-managers, $RepID-parenthash
+
+
+1. 在root权限下，执行clean.sh 和  build.sh
+    sudo su 
+2. 进入 host 
+
+
+(Eevee) root@KyTEE:/home/Y/桌面/fll/optee-test/acipher/host# ./optee_example_acipher 
+operations:
+  gen <key_size>                                       - Generate RSA key pair and display keys
+  sha256 <input_str>                                   - Generate SHA256
+  secure_storage_write <object_id> <input_str>         - Write to secure storage
+  secure_storage_read <object_id>                      - Read from secure storage
+  secure_storage_delete <object_id>                    - Delete from secure storage
+  secure_storage_public_key <object_id> <key_file>     - Store object_id public key to secure storage
+  ---------------------------------------------------------------------------------------------------
+  test_ta_fun <random_size>                            - Generate random data
+  ---------------------------------------------------------------------------------------------------
+  ++++++++++++++++++++++++++++++++git trust chain +++++++++++++++++++++++++++++++++++++++++++++++++++
+  ---------------------------------------------------------------------------------------------------
+  init_git_repo <founder_public_key>                    - Initialize a remote repository 
+  gen_contribute_data                                   - Generate contribute_data 
+  send_contribute_data                                  - Send contribute_data to TA 
+
+"Helloworld"  sha256:5ab92ff2e9e8e609398a36733c057e4903ac6643c646fbd9ab12d0f6234c8daf
+
+
+
+root@KyTEE:/home/Y/桌面/fll/optee-test/acipher/host# ./optee_example_acipher test_ta_fun 4 

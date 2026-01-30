@@ -1,0 +1,8 @@
+
+
+
+
+client 编译命令 : gcc -o client client.c -lcrypto -pthread
+
+
+查看端口是否被调用：netstat -tlnp | grep 9100

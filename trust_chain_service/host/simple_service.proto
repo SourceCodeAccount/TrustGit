@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package simple;
+
+// 简单的计算服务
+service SimpleCalculator {
+    // 加法运算
+    rpc Add(AddRequest) returns (AddResponse);
+    
+    // 获取服务器信息
+    rpc GetInfo(InfoRequest) returns (InfoResponse);
+}
+
+// 加法请求
+message AddRequest {
+    int32 a = 1;
+    int32 b = 2;
+}
+
+// 加法响应
+message AddResponse {
+    int32 result = 1;
+    string message = 2;
+}
+
+// 信息请求
+message InfoRequest {
+    string client_name = 1;
+}
+
+// 信息响应
+message InfoResponse {
+    string server_name = 1;
+    string version = 2;
+    string timestamp = 3;
+}
